@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  landing_page_local:
+    image: agungtrue/arvindo_web:local
+    container_name: arvindo_landing_page
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "3009:3009" # Mapping port Host:Container
+    environment:
+      - NODE_ENV=local
+    # - NEXT_PUBLIC_API_URL=https://api.domainanda.com
